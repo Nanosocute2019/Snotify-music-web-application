@@ -159,9 +159,9 @@ export default function MusicPlayer() {
     return `${minutes}:${seconds}`;
   };
 
-  const toggleTimeDisplay = useCallback(() => {
+  const toggleTimeDisplay = () => {
     setShowRemaining((prev) => !prev);
-  }, []);
+  };
 
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const vol = parseInt(e.target.value);

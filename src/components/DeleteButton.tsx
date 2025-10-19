@@ -46,16 +46,6 @@ export default function DeleteButton({
       return;
     }
 
-    queryclient.setQueryData(["allSongs"], (oldData: any) => {
-      if (!oldData) return oldData;
-      return oldData.filter((song: any) => song.id !== songId);
-    });
-
-    queryclient.setQueryData(["userSongs"], (oldData: any) => {
-      if (!oldData) return oldData;
-      return oldData.filter((song: any) => song.id !== songId);
-    });
-
     queryclient.invalidateQueries({ queryKey: ["allSongs"] });
     queryclient.invalidateQueries({ queryKey: ["userSongs"] });
   };
